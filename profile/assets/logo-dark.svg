@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="amberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#090A0F" rx="12" />
+
+  <!-- Blueprint decorative grid -->
+  <g opacity="0.06" stroke="#FFFFFF" stroke-width="1">
+    <path d="M40 0 v240 M80 0 v240 M120 0 v240 M160 0 v240 M200 0 v240 M240 0 v240" />
+    <path d="M0 40 h800 M0 80 h800 M0 120 h800 M0 160 h800 M0 200 h800" />
+  </g>
+
+  <!-- LOGO EMBLEM (Option B - Technical Blueprint with Accent Glow) -->
+  <g transform="translate(60, 40)">
+    <!-- Blueprint outer technical frame -->
+    <rect x="0" y="0" width="160" height="160" rx="8" fill="#0D111A" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="2.5" fill="#38BDF8" />
+    <circle cx="160" cy="0" r="2.5" fill="#38BDF8" />
+    <circle cx="0" cy="160" r="2.5" fill="#38BDF8" />
+    <circle cx="160" cy="160" r="2.5" fill="#38BDF8" />
+    
+    <!-- Central isometric node structure representing L, S, R and Systems -->
+    <!-- Structural wireframe lines (Option A base) -->
+    <g stroke="rgba(248, 250, 252, 0.4)" stroke-width="1.5" fill="none">
+      <path d="M30 40 L80 15 L130 40 L80 65 Z" />
+      <path d="M30 40 L30 110 L80 135 L80 65 Z" />
+      <path d="M130 40 L130 110 L80 135 L80 65 Z" />
+      <!-- Internal engineering guides -->
+      <line x1="80" y1="15" x2="80" y2="135" stroke-dasharray="3,3" stroke="rgba(255,255,255,0.2)" />
+      <line x1="15" y1="80" x2="145" y2="80" stroke-dasharray="3,3" stroke="rgba(255,255,255,0.2)" />
+    </g>
+
+    <!-- Glowing active circuit/architectural pathways (Option B accents) -->
+    <g stroke="url(#primaryGradient)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <!-- L Path -->
+      <path d="M45 55 L45 105 L70 117" />
+      <!-- S Flow Path -->
+      <path d="M115 55 L80 72 L80 95 L105 107" />
+      <!-- High-availability connector -->
+      <path d="M70 117 L80 122 L115 105" />
+    </g>
+
+    <!-- Active Vertex Nodes -->
+    <circle cx="45" cy="55" r="3.5" fill="#38BDF8" filter="url(#glow)" />
+    <circle cx="70" cy="117" r="3" fill="#2563EB" />
+    <circle cx="115" cy="55" r="3" fill="#38BDF8" />
+    <circle cx="80" cy="72" r="3" fill="#F59E0B" filter="url(#glow)" />
+    <circle cx="105" cy="107" r="3.5" fill="#38BDF8" filter="url(#glow)" />
+    <circle cx="80" cy="15" r="2" fill="#F8FAFC" />
+  </g>
+
+  <!-- TYPOGRAPHY / BRAND NAME -->
+  <g transform="translate(260, 110)">
+    <!-- LSR Master Title -->
+    <text x="0" y="0" font-family="'Cabinet Grotesk', 'Aeonik', 'Inter', system-ui, sans-serif" font-weight="800" font-size="64" fill="#F8FAFC" letter-spacing="-0.03em">
+      LSR
+    </text>
+    
+    <!-- DIGITAL ARCHITECTURE Subtitle -->
+    <text x="5" y="42" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-weight="600" font-size="18" fill="#38BDF8" letter-spacing="0.22em">
+      DIGITAL ARCHITECTURE
+    </text>
+
+    <!-- System Tag / Descriptor -->
+    <text x="6" y="70" font-family="'Geist Mono', 'JetBrains Mono', monospace" font-weight="400" font-size="11" fill="#64748B" letter-spacing="0.1em">
+      [ SOFTWARE ENGINEERING &amp; HIGH-RESILIENCE SYSTEMS ]
+    </text>
+  </g>
+
+  <!-- Status Indicator in Top Right -->
+  <g transform="translate(620, 45)">
+    <rect width="140" height="26" rx="13" fill="#111625" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+    <circle cx="16" cy="13" r="3.5" fill="#10B981" />
+    <text x="28" y="17" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.08em">SYS: OPERATIONAL</text>
+  </g>
+</svg>
