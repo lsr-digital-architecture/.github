@@ -36,19 +36,28 @@ Plus de 6 ans en fintech (Tylia), mission CGP en cours chez Astoria Finance.
 
 ## Projets
 
-| Projet | Description | Stack |
+Toutes les applications vivent dans un **monorepo pnpm** (`monorepo`, privé), qui a remplacé les anciens dépôts `marketing-website`, `tools-webapp` et `curriculum-vitae`, désormais archivés.
+
+| Application | Description | Stack |
 | --- | --- | --- |
-| [`marketing-website`](https://github.com/lsr-digital-architecture/marketing-website) | Site vitrine : [lsr-digital-architecture.com](https://lsr-digital-architecture.com) | React 19 · Vite · TypeScript · SCSS |
-| [`tools-webapp`](https://github.com/lsr-digital-architecture/tools-webapp) | LSR Tools, suite d'outils (raccourcisseur d'URL pour commencer) en Clean Architecture / DDD | React 19 · Express · Prisma · Vitest |
-| `curriculum-vitae` | CV en ligne avec export PDF et HTML autonome | React 19 · Vite · Tailwind CSS 4 |
-| `infrastructure` | Terraform de la plateforme GCP / Firebase | Terraform · Cloud Run · Firebase Hosting |
+| Site vitrine | [lsr-digital-architecture.com](https://lsr-digital-architecture.com) : expertise, offres et contact | Next.js 16 (export statique) · Tailwind CSS 4 |
+| LSR Tools | [Suite d'outils](https://tools.lsr-digital-architecture.com) (raccourcisseur d'URL pour commencer) en Clean Architecture / DDD | Next.js 16 full-stack · Prisma · Cloud Run |
+| CV | [CV en ligne](https://cv.lsr-digital-architecture.com) avec export PDF et HTML autonome | Next.js 16 (export statique) · Tailwind CSS 4 |
+| Portail | Point d'entrée vers toutes les applications | Next.js 16 (export statique) · Tailwind CSS 4 |
+| Pro·vision | Échéancier fiscal et trésorerie d'une SASU à l'IS | Next.js 16 · moteur de calcul `@lsr/fiscal-fr` en TypeScript pur |
+| Petite Cuillère | Guide de diversification alimentaire de bébé, de 4 mois à 3 ans | Next.js 16 (export statique) · Zod |
+
+Les applications partagent un design system Tailwind 4 (`@lsr/design-system`, une couleur de marque par app) et la gestion du thème clair / sombre (`@lsr/theme`).
+
+L'infrastructure est décrite à part, dans le dépôt `infrastructure` (privé) : Terraform de la plateforme GCP / Firebase / Cloud Run.
 
 ## Notre façon de construire
 
 - **Sobriété et justesse** : pas de sur-ingénierie.
 - **Clean Architecture et DDD** : le métier reste isolé des frameworks.
-- **TypeScript strict**, oxlint / oxfmt, tests Vitest.
-- **CI/CD GitHub Actions** avec Workload Identity Federation : aucune clé de service stockée en secret.
+- **TypeScript strict**, oxlint / oxfmt, tests Vitest avec **100 % de couverture** exigée sur chaque application.
+- **Monorepo pnpm** : un seul lockfile, un catalogue de versions communes, un design system partagé.
+- **CI/CD GitHub Actions** avec Workload Identity Federation : aucune clé de service stockée en secret. Déploiement uniquement après le merge d'une pull request, suivi de la qualité et de la couverture sur Qlty.
 - **Infrastructure as Code** : GCP, Firebase Hosting et Cloud Run gérés par Terraform.
 
 <sub>LSR Digital Architecture SASU · Conflans-Sainte-Honorine (78) · SIREN 107 484 230</sub>
